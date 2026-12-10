@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cena de Navidad 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--h2:#b3122a;--bg:#b3122a;--bg2:#7d0c1c;--card:#fff8ec;--ink:#3a1018;--green:#1f6b3a;--gold:#f2c14e;--line:#e6c9a8;--chip:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--h2:#ffd36e;--bg:#8f0e22;--bg2:#5e0814;--card:#2b0f14;--ink:#fbeedd;--line:#5a2a30;--chip:#3a161c}}
+:root[data-theme="dark"]{color-scheme:dark;--h2:#ffd36e;--bg:#8f0e22;--bg2:#5e0814;--card:#2b0f14;--ink:#fbeedd;--line:#5a2a30;--chip:#3a161c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,var(--bg),var(--bg2));color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:600;overflow-x:hidden}
+h1,h2{font-family:'Mountains of Christmas',Georgia,cursive;margin:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+#snow span{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 14px 40px}
+.hero{text-align:center;color:#fff}
+.hero h1{font-size:2.6rem;line-height:1;text-shadow:0 3px 0 #0006}
+.hero p{margin:6px 0 0}
+.card{background:var(--card);border:3px dashed var(--gold);border-radius:20px;padding:16px;margin:16px 0;box-shadow:0 6px 0 #0004}
+.card h2{font-size:1.5rem;color:var(--h2);margin-bottom:8px}
+.info{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.info li{background:var(--chip);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.info b{color:var(--h2)}
+.sticker{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.emo{font-size:2.6rem;display:inline-block;animation:bob 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.emo{flex:none;white-space:nowrap}.sticker .emo{font-size:2.1rem}.bubble{flex:1;min-width:0}
+.emo.w{animation-name:wig}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+@keyframes wig{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.bubble{position:relative;background:var(--chip);border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:.9rem}
+.opt{display:flex;align-items:center;gap:10px;background:var(--chip);border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;min-height:48px}
+.opt:has(input:checked){border-color:var(--green);background:#1f6b3a22}
+.opt input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.txt{width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink);margin-top:6px}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rate button{font:inherit;font-weight:800;font-size:1.1rem;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink)}
+.rate button.on{background:var(--green);border-color:var(--green);color:#fff}
+.go,.wa{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:16px;padding:15px;margin-top:10px;color:#fff;box-shadow:0 4px 0 #0005}
+.go{background:var(--green)}.wa{background:#1fa855}
+.err{color:var(--h2);font-weight:800;min-height:1.2em}
+pre{white-space:pre-wrap;background:var(--chip);border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:.9rem}
+.hide{display:none}
+.end{text-align:center}.end h2{font-size:2.2rem}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main>
+<header class="hero">
+<div class="emo">🎄</div>
+<h1>¡Cena de Navidad!</h1>
+<p>Estás oficialmente invitado 🎅</p>
+</header>
+
+<section class="card">
+<div class="sticker"><span class="emo w">🦆</span><div class="bubble">Cuac. Esto es una invitación, explicada con patos.</div></div>
+<ul class="info">
+<li>📅 <b>Fecha:</b> viernes 18 de diciembre</li>
+<li>🏠 <b>Lugar:</b> mi casa</li>
+<li>🎁 <b>Trae:</b> espíritu navideño y chismes actualizados</li>
+</ul>
+</section>
+
+<div id="form">
+<section class="card">
+<div class="sticker"><span class="emo">🐱🍽️</span><div class="bubble">Michi pregunta: ¿qué comemos?</div></div>
+<h2>Ideas de comida</h2>
+<label class="opt"><input type="radio" name="food" value="Ceviche e intento de ceviche vegano">Ceviche e intento de ceviche vegano</label>
+<label class="opt"><input type="radio" name="food" value="Arepas reina pepiada y versión vegana sin pollo">Arepas reina pepiada y versión vegana sin pollo</label>
+<label class="opt"><input type="radio" name="food" value="Cada una prepara un plato diferente y compartimos">Cada una prepara un plato diferente y compartimos</label>
+<label class="opt"><input type="radio" name="food" value="Otro">Otro:</label>
+<input class="txt" id="other" placeholder="Escribe tu idea" maxlength="120">
+</section>
+
+<section class="card">
+<div class="sticker"><span class="emo w">🦆⏰</span><div class="bubble">Los patos llegan en fila y a su hora.</div></div>
+<h2>Hora de inicio</h2>
+<label class="opt"><input type="radio" name="time" value="19:00h">19:00h</label>
+<label class="opt"><input type="radio" name="time" value="19:30h">19:30h</label>
+<label class="opt"><input type="radio" name="time" value="20:00h">20:00h</label>
+</section>
+
+<section class="card">
+<div class="sticker"><span class="emo">🐱🐢</span><div class="bubble">Sé sincera, Michi lo sabrá.</div></div>
+<h2>¿Vas a llegar tarde?</h2>
+<label class="opt"><input type="radio" name="late" value="Sí">Sí</label>
+<label class="opt"><input type="radio" name="late" value="No">No</label>
+<div id="sure" class="hide">
+<h2 style="margin-top:12px">¿Estás segura de llegar a la hora?</h2>
+<label class="opt"><input type="radio" name="sure" value="No, mentí">No, mentí</label>
+<label class="opt"><input type="radio" name="sure" value="Sí, me esforzaré">Sí, me esforzaré</label>
+</div>
+</section>
+
+<section class="card">
+<div class="sticker"><span class="emo w">🦆⭐</span><div class="bubble">Cuac. Del 1 al 10, sin piedad.</div></div>
+<h2>¿Qué tal esta invitación?</h2>
+<div class="rate" id="rate"></div>
+</section>
+
+<section class="card">
+<div class="sticker"><span class="emo">🐱🎅</span><div class="bubble">Último paso, prometido.</div></div>
+<label class="opt"><input type="checkbox" id="att">✅ Confirmo mi asistencia</label>
+<input class="txt" id="name" placeholder="Tu nombre (obligatorio)" maxlength="40" required>
+<div class="err" id="err" role="alert"></div>
+<button class="go" id="send" type="button">Enviar mis respuestas 🎁</button>
+</section>
+</div>
+
+<section class="card end hide" id="done">
+<div class="emo">🦆🎅🐱</div>
+<h2>¡Gracias por sus respuestas!</h2>
+<p>El debate sobre la organización será por WhatsApp. Envía tus respuestas al grupo para que todas las veamos:</p>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp 💬</a>
+<p style="margin-top:14px">Si el botón no abre WhatsApp, copia este texto y pégalo en el grupo:</p>
+<pre id="sum"></pre>
+<h2 style="margin-top:14px;color:var(--h2)">¡Feliz Navidad! 🎄✨</h2>
+</section>
+</main>
+
+<script>
+(function(){
+var snow=document.getElementById('snow');
+for(var i=0;i<26;i++){var s=document.createElement('span');s.textContent='❄';
+s.style.left=(Math.random()*100)+'%';s.style.fontSize=(10+Math.random()*14)+'px';
+s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';snow.appendChild(s);}
+var score=null,rate=document.getElementById('rate');
+for(var n=1;n<=10;n++){(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;
+b.addEventListener('click',function(){score=n;[].forEach.call(rate.children,function(x){x.classList.toggle('on',x===b)});});rate.appendChild(b);})(n);}
+function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:null;}
+var sure=document.getElementById('sure');
+[].forEach.call(document.querySelectorAll('input[name="late"]'),function(r){r.addEventListener('change',function(){sure.classList.toggle('hide',val('late')!=='No');});});
+document.getElementById('send').addEventListener('click',function(){
+var err=document.getElementById('err'),food=val('food'),time=val('time'),late=val('late'),other=document.getElementById('other').value.trim();
+if(!document.getElementById('name').value.trim()){err.textContent='Escribe tu nombre para confirmar.';return;}
+if(!food||!time||!late){err.textContent='Faltan respuestas: comida, hora y si llegarás tarde.';return;}
+if(food==='Otro'&&!other){err.textContent='Escribe tu idea en “Otro”.';return;}
+if(late==='No'&&!val('sure')){err.textContent='Contesta si estás segura de llegar a la hora.';return;}
+err.textContent='';
+var nm=document.getElementById('name').value.trim(),L=[];
+L.push('🎄 Respuestas cena de Navidad'+(nm?' – '+nm:''));
+L.push('🍽️ Comida: '+(food==='Otro'?'Otro – '+other:food));
+L.push('⏰ Hora: '+time);
+L.push('🐢 ¿Llegaré tarde? '+late);
+if(late==='No')L.push('🤞 ¿Segura de llegar a la hora? '+val('sure'));
+L.push('⭐ Nota a la invitación: '+(score?score+'/10':'sin puntuar'));
+L.push(document.getElementById('att').checked?'✅ Asistencia confirmada':'❔ Asistencia sin confirmar');
+var t=L.join('\n').replace(/[\u{1F000}-\u{1FFFF}\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu,'').replace(/^ +/gm,'');
+document.getElementById('sum').textContent=t;
+document.getElementById('wa').href='https://api.whatsapp.com/send?text='+encodeURIComponent(t);
+document.getElementById('form').classList.add('hide');
+document.getElementById('done').classList.remove('hide');
+window.scrollTo(0,0);
+});
+})();
+</script>
+</body>
+</html>
